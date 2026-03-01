@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Telegram Live Chat</title>
+</head>
+<body style="font-family:Arial;max-width:500px;margin:50px auto;">
+
+<h2>Telegram Web Chat</h2>
+
+<input type="text" id="message" placeholder="Type message" style="width:75%;padding:8px;">
+<button onclick="sendMessage()" style="padding:8px;">Send</button>
+
+<p id="status"></p>
+
+<script>
+async function sendMessage() {
+
+    const message = document.getElementById("message").value;
+
+    const res = await fetch("/api/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message })
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
+        document.getElementById("status").innerText = "Message Sent ✅";
+    } else {
+        document.getElementById("status").innerText = "Error ❌";
+    }
+
+    document.getElementById("message").value = "";
+}
+</script>
+
+</body>
+</html>
